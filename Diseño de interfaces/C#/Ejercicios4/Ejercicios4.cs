@@ -1,11 +1,18 @@
 using System;
+using System.Collections.Generic;
 
-delegate int Operacion(int numero1, int numero2);
-delegate int Operar(int numero1, int numero2);
-delegate int OperarArray(int[] numeros);
-delegate int Transformar(int numero);
-delegate int OperacionCallback(int numero1, int numero2);
-delegate double Calculo(double numero);
+delegate int Multiplicar(int numero1, int numero2);
+delegate bool VerificarPalindromo(string palabra);
+delegate double ConvertirTemperatura(double celsius);
+delegate bool EsMayorQueDiez(int numero);
+delegate bool CompararLongitud(string palabra1, string palabra2);
+delegate int CalcularFactorial(int numero);
+delegate int ContarCaracteres(string palabra);
+delegate string Operacion(int numero);
+delegate bool Filtro(Producto producto);
+delegate bool FiltroEmpleado(Empleado empleado);
+delegate bool FiltroLibros(Libro libro);
+delegate bool FiltroVehiculo(Vehiculo vehiculo);
 
 class Program
 {
@@ -39,267 +46,262 @@ class Program
         Console.WriteLine();
 
         Ejercicio10();
+        Console.WriteLine();
+
+        Ejercicio11();
+        Console.WriteLine();
+
+        Ejercicio12();
     }
 
     // Ejercicio01
     static void Ejercicio01()
     {
-        int numero1 = 8;
-        int numero2 = 4;
+        Multiplicar multiplicar = delegate(int numero1, int numero2)
+        {
+            return numero1 * numero2;
+        };
 
-        Operacion operacion = Sumar;
-        Console.WriteLine("Suma: " + operacion(numero1, numero2));
-    }
-
-    static int Sumar(int numero1, int numero2)
-    {
-        return numero1 + numero2;
+        Console.WriteLine("3 x 4 = " + multiplicar(3, 4));
+        Console.WriteLine("5 x 6 = " + multiplicar(5, 6));
     }
 
     // Ejercicio02
     static void Ejercicio02()
     {
-        int numero1 = 8;
-        int numero2 = 4;
+        VerificarPalindromo esPalindromo = delegate(string palabra)
+        {
+            string palabraAlReves = "";
 
-        Operacion suma = Sumar;
-        Operacion resta = Restar;
+            for (int i = palabra.Length - 1; i >= 0; i--)
+            {
+                palabraAlReves = palabraAlReves + palabra[i];
+            }
 
-        Console.WriteLine("Suma: " + suma(numero1, numero2));
-        Console.WriteLine("Resta: " + resta(numero1, numero2));
-    }
+            return palabra == palabraAlReves;
+        };
 
-    static int Restar(int numero1, int numero2)
-    {
-        return numero1 - numero2;
+        Console.WriteLine("radar es palíndromo: " + esPalindromo("radar"));
+        Console.WriteLine("puerta es palíndromo: " + esPalindromo("puerta"));
     }
 
     // Ejercicio03
     static void Ejercicio03()
     {
-        int numero1 = 8;
-        int numero2 = 4;
+        ConvertirTemperatura convertir = delegate(double celsius)
+        {
+            return (celsius * 9 / 5) + 32;
+        };
 
-        Operacion operaciones = Sumar;
-        operaciones += Restar;
-        operaciones += Multiplicar;
-
-        Console.WriteLine("Resultado del delegado: " + operaciones(numero1, numero2));
-    }
-
-    static int Multiplicar(int numero1, int numero2)
-    {
-        return numero1 * numero2;
+        Console.WriteLine("0 grados Celsius son " + convertir(0) + " grados Fahrenheit.");
+        Console.WriteLine("30 grados Celsius son " + convertir(30) + " grados Fahrenheit.");
     }
 
     // Ejercicio04
     static void Ejercicio04()
     {
-        int numero1 = 8;
-        int numero2 = 4;
-
-        Operacion operaciones = Sumar;
-        operaciones += Restar;
-        operaciones += Multiplicar;
-        operaciones += Dividir;
-
-        Console.WriteLine("Resultado del delegado: " + operaciones(numero1, numero2));
-    }
-
-    static int Dividir(int numero1, int numero2)
-    {
-        if (numero2 == 0)
+        EsMayorQueDiez comprobar = delegate(int numero)
         {
-            Console.WriteLine("No se puede dividir entre cero.");
-            return 0;
-        }
+            return numero > 10;
+        };
 
-        return numero1 / numero2;
+        Console.WriteLine("8 es mayor que 10: " + comprobar(8));
+        Console.WriteLine("15 es mayor que 10: " + comprobar(15));
     }
 
     // Ejercicio05
     static void Ejercicio05()
     {
-        int numero1 = 8;
-        int numero2 = 4;
+        CompararLongitud comparar = delegate(string palabra1, string palabra2)
+        {
+            return palabra1.Length == palabra2.Length;
+        };
 
-        MostrarResultado(Sumar, numero1, numero2);
-        MostrarResultado(Restar, numero1, numero2);
-        MostrarResultado(Multiplicar, numero1, numero2);
-    }
-
-    static void MostrarResultado(Operacion operacion, int numero1, int numero2)
-    {
-        Console.WriteLine("Resultado: " + operacion(numero1, numero2));
+        Console.WriteLine("gato y perro tienen la misma longitud: " + comparar("gato", "perro"));
     }
 
     // Ejercicio06
     static void Ejercicio06()
     {
-        int numero1 = 8;
-        int numero2 = 4;
+        CalcularFactorial factorial = null;
 
-        Operar[] operaciones = { Suma, Resta, Multiplicacion };
-        string[] nombres = { "Suma", "Resta", "Multiplicacion" };
-
-        for (int i = 0; i < operaciones.Length; i++)
+        factorial = delegate(int numero)
         {
-            Console.WriteLine(nombres[i] + ": " + operaciones[i](numero1, numero2));
-        }
-    }
+            if (numero <= 1)
+            {
+                return 1;
+            }
 
-    static int Suma(int numero1, int numero2)
-    {
-        return numero1 + numero2;
-    }
+            return numero * factorial(numero - 1);
+        };
 
-    static int Resta(int numero1, int numero2)
-    {
-        return numero1 - numero2;
-    }
-
-    static int Multiplicacion(int numero1, int numero2)
-    {
-        return numero1 * numero2;
+        Console.WriteLine("El factorial de 4 es: " + factorial(4));
+        Console.WriteLine("El factorial de 6 es: " + factorial(6));
     }
 
     // Ejercicio07
     static void Ejercicio07()
     {
-        int[] numeros = { 2, 3, 4 };
-
-        OperarArray[] operaciones = { SumarArray, MultiplicarArray };
-        string[] nombres = { "Suma", "Multiplicacion" };
-
-        for (int i = 0; i < operaciones.Length; i++)
+        ContarCaracteres contar = delegate(string palabra)
         {
-            Console.WriteLine(nombres[i] + ": " + operaciones[i](numeros));
-        }
-    }
+            return palabra.Length;
+        };
 
-    static int SumarArray(int[] numeros)
-    {
-        int suma = 0;
-
-        for (int i = 0; i < numeros.Length; i++)
-        {
-            suma = suma + numeros[i];
-        }
-
-        return suma;
-    }
-
-    static int MultiplicarArray(int[] numeros)
-    {
-        int resultado = 1;
-
-        for (int i = 0; i < numeros.Length; i++)
-        {
-            resultado = resultado * numeros[i];
-        }
-
-        return resultado;
+        Console.WriteLine("Caracteres de mundo: " + contar("mundo"));
+        Console.WriteLine("Caracteres de programa: " + contar("programa"));
     }
 
     // Ejercicio08
     static void Ejercicio08()
     {
-        int numero = 5;
-
-        Transformar[] transformaciones = { Doblar, Triplicar, Cuadrado };
-        string[] nombres = { "Doblar", "Triplicar", "Cuadrado" };
-
-        for (int i = 0; i < transformaciones.Length; i++)
+        Operacion parOImpar = delegate(int numero)
         {
-            Console.WriteLine(nombres[i] + ": " + transformaciones[i](numero));
-        }
+            if (numero % 2 == 0)
+            {
+                return "El número es par.";
+            }
+
+            return "El número es impar.";
+        };
+
+        ProcesarNumero(7, parOImpar);
     }
 
-    static int Doblar(int numero)
+    static void ProcesarNumero(int numero, Operacion operacion)
     {
-        return numero * 2;
-    }
-
-    static int Triplicar(int numero)
-    {
-        return numero * 3;
-    }
-
-    static int Cuadrado(int numero)
-    {
-        return numero * numero;
+        Console.WriteLine(operacion(numero));
     }
 
     // Ejercicio09
     static void Ejercicio09()
     {
-        int numero1 = 8;
-        int numero2 = 4;
+        List<Producto> productos = new List<Producto>();
+        productos.Add(new Producto { Nombre = "Cuaderno", Cantidad = 10 });
+        productos.Add(new Producto { Nombre = "Lápiz", Cantidad = 3 });
+        productos.Add(new Producto { Nombre = "Goma", Cantidad = 7 });
 
-        Console.WriteLine("Suma: " + EjecutarOperacion(SumaCallback, numero1, numero2));
-        Console.WriteLine("Resta: " + EjecutarOperacion(RestaCallback, numero1, numero2));
-        Console.WriteLine("Multiplicacion: " + EjecutarOperacion(MultiplicarCallback, numero1, numero2));
+        Filtro filtro = delegate(Producto producto)
+        {
+            return producto.Cantidad > 5;
+        };
+
+        MostrarProductosFiltrados(productos, filtro);
     }
 
-    static int EjecutarOperacion(OperacionCallback operacion, int numero1, int numero2)
+    static void MostrarProductosFiltrados(List<Producto> productos, Filtro filtro)
     {
-        return operacion(numero1, numero2);
-    }
-
-    static int SumaCallback(int numero1, int numero2)
-    {
-        return numero1 + numero2;
-    }
-
-    static int RestaCallback(int numero1, int numero2)
-    {
-        return numero1 - numero2;
-    }
-
-    static int MultiplicarCallback(int numero1, int numero2)
-    {
-        return numero1 * numero2;
+        for (int i = 0; i < productos.Count; i++)
+        {
+            if (filtro(productos[i]))
+            {
+                Console.WriteLine(productos[i].Nombre + ": " + productos[i].Cantidad);
+            }
+        }
     }
 
     // Ejercicio10
     static void Ejercicio10()
     {
-        double numero = 9;
+        List<Empleado> empleados = new List<Empleado>();
+        empleados.Add(new Empleado { Nombre = "Ana", Edad = 28 });
+        empleados.Add(new Empleado { Nombre = "Luis", Edad = 35 });
+        empleados.Add(new Empleado { Nombre = "Marta", Edad = 42 });
 
-        MostrarCalculo(RaizCuadrada, numero);
-        MostrarCalculo(Logaritmo, numero);
-        MostrarCalculo(RaizCuadrada, -1);
+        FiltroEmpleado filtro = delegate(Empleado empleado)
+        {
+            return empleado.Edad > 30;
+        };
+
+        FiltrarEmpleados(empleados, filtro);
     }
 
-    static double RaizCuadrada(double numero)
+    static void FiltrarEmpleados(List<Empleado> empleados, FiltroEmpleado filtro)
     {
-        if (numero < 0)
+        for (int i = 0; i < empleados.Count; i++)
         {
-            throw new ArgumentException("No se puede calcular la raíz de un número negativo.");
+            if (filtro(empleados[i]))
+            {
+                Console.WriteLine(empleados[i].Nombre + ": " + empleados[i].Edad);
+            }
         }
-
-        return Math.Sqrt(numero);
     }
 
-    static double Logaritmo(double numero)
+    // Ejercicio11
+    static void Ejercicio11()
     {
-        if (numero <= 0)
-        {
-            throw new ArgumentException("El logaritmo necesita un número mayor que cero.");
-        }
+        List<Libro> libros = new List<Libro>();
+        libros.Add(new Libro { Titulo = "Libro de aventuras", Categoria = "Ficción" });
+        libros.Add(new Libro { Titulo = "Historia del mundo", Categoria = "Historia" });
+        libros.Add(new Libro { Titulo = "Novela de misterio", Categoria = "Ficción" });
 
-        return Math.Log(numero);
+        FiltroLibros filtro = delegate(Libro libro)
+        {
+            return libro.Categoria == "Ficción";
+        };
+
+        MostrarLibrosPorCategoria(libros, filtro);
     }
 
-    static void MostrarCalculo(Calculo calculo, double numero)
+    static void MostrarLibrosPorCategoria(List<Libro> libros, FiltroLibros filtro)
     {
-        try
+        for (int i = 0; i < libros.Count; i++)
         {
-            Console.WriteLine("Resultado: " + calculo(numero));
-        }
-        catch (ArgumentException error)
-        {
-            Console.WriteLine("Error: " + error.Message);
+            if (filtro(libros[i]))
+            {
+                Console.WriteLine(libros[i].Titulo + ": " + libros[i].Categoria);
+            }
         }
     }
+
+    // Ejercicio12
+    static void Ejercicio12()
+    {
+        List<Vehiculo> vehiculos = new List<Vehiculo>();
+        vehiculos.Add(new Vehiculo { Marca = "Toyota", Modelo = "Corolla", AnioFabricacion = 2008 });
+        vehiculos.Add(new Vehiculo { Marca = "Ford", Modelo = "Focus", AnioFabricacion = 2015 });
+        vehiculos.Add(new Vehiculo { Marca = "Seat", Modelo = "Ibiza", AnioFabricacion = 2005 });
+
+        FiltroVehiculo filtro = delegate(Vehiculo vehiculo)
+        {
+            return vehiculo.AnioFabricacion < 2010;
+        };
+
+        MostrarVehiculosAntiguos(vehiculos, filtro);
+    }
+
+    static void MostrarVehiculosAntiguos(List<Vehiculo> vehiculos, FiltroVehiculo filtro)
+    {
+        for (int i = 0; i < vehiculos.Count; i++)
+        {
+            if (filtro(vehiculos[i]))
+            {
+                Console.WriteLine(vehiculos[i].Marca + " " + vehiculos[i].Modelo + ": " + vehiculos[i].AnioFabricacion);
+            }
+        }
+    }
+}
+
+class Producto
+{
+    public string Nombre { get; set; }
+    public int Cantidad { get; set; }
+}
+
+class Empleado
+{
+    public string Nombre { get; set; }
+    public int Edad { get; set; }
+}
+
+class Libro
+{
+    public string Titulo { get; set; }
+    public string Categoria { get; set; }
+}
+
+class Vehiculo
+{
+    public string Marca { get; set; }
+    public string Modelo { get; set; }
+    public int AnioFabricacion { get; set; }
 }
