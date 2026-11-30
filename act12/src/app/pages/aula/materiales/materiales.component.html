@@ -1,0 +1,21 @@
+<h3>Materiales disponibles</h3>
+
+<p>Orden seleccionado: {{ orden$ | async }}</p>
+<p>Tipo seleccionado: {{ tipo$ | async }}</p>
+
+<nav>
+  <a routerLink="/aula/materiales" [queryParams]="{ orden: 'asc' }">Orden ascendente</a>
+  <a routerLink="/aula/materiales" [queryParams]="{ orden: 'desc' }">Orden descendente</a>
+  <a [routerLink]="[]" [queryParams]="{ tipo: 'pdf' }"
+     queryParamsHandling="merge">Solo PDF</a>
+  <a [routerLink]="[]" [queryParams]="{ tipo: 'video' }"
+     queryParamsHandling="merge">Solo vídeo</a>
+  <a [routerLink]="[]" [queryParams]="{ tipo: 'todos' }"
+     queryParamsHandling="preserve">Conservar parámetros</a>
+</nav>
+
+<h3>Detalles</h3>
+<a [routerLink]="['/aula/materiales', 1]">Material 1</a>
+<a [routerLink]="['/aula/materiales', 7]">Material 7</a>
+<a [routerLink]="['/aula/materiales', 12]"
+   [queryParams]="{ origen: 'destacados' }">Material destacado 12</a>

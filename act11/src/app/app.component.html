@@ -1,0 +1,90 @@
+<main class="container">
+  <h1>Videojuegos</h1>
+
+  <form [formGroup]="gameForm" #form="ngForm"
+        (ngSubmit)="guardar(form)" novalidate>
+    <label for="title">Título</label>
+    <input id="title" type="text" formControlName="title"
+      [class.invalid]="gameForm.controls.title.invalid &&
+        (gameForm.controls.title.touched || form.submitted)">
+    @if (gameForm.controls.title.invalid &&
+         (gameForm.controls.title.touched || form.submitted)) {
+      @if (gameForm.controls.title.hasError('required')) {
+        <small class="error">El título es obligatorio.</small>
+      } @else if (gameForm.controls.title.hasError('minlength')) {
+        <small class="error">Escribe al menos 3 caracteres.</small>
+      }
+    }
+
+    <label for="genre">Género</label>
+    <select id="genre" formControlName="genre"
+      [class.invalid]="gameForm.controls.genre.invalid &&
+        (gameForm.controls.genre.touched || form.submitted)">
+      <option value="">Selecciona un género</option>
+      <option value="Acción">Acción</option>
+      <option value="Aventura">Aventura</option>
+      <option value="Deportes">Deportes</option>
+      <option value="RPG">RPG</option>
+      <option value="Estrategia">Estrategia</option>
+    </select>
+    @if (gameForm.controls.genre.invalid &&
+         (gameForm.controls.genre.touched || form.submitted)) {
+      <small class="error">Selecciona un género.</small>
+    }
+
+    <label for="platform">Plataforma</label>
+    <select id="platform" formControlName="platform"
+      [class.invalid]="gameForm.controls.platform.invalid &&
+        (gameForm.controls.platform.touched || form.submitted)">
+      <option value="">Selecciona una plataforma</option>
+      <option value="PC">PC</option>
+      <option value="PlayStation">PlayStation</option>
+      <option value="Xbox">Xbox</option>
+      <option value="Switch">Switch</option>
+    </select>
+    @if (gameForm.controls.platform.invalid &&
+         (gameForm.controls.platform.touched || form.submitted)) {
+      <small class="error">Selecciona una plataforma.</small>
+    }
+
+    <label for="price">Precio</label>
+    <input id="price" type="number" step="0.01" formControlName="price"
+      [class.invalid]="gameForm.controls.price.invalid &&
+        (gameForm.controls.price.touched || form.submitted)">
+    @if (gameForm.controls.price.invalid &&
+         (gameForm.controls.price.touched || form.submitted)) {
+      <small class="error">El precio debe ser superior a 0.</small>
+    }
+
+    <label for="stock">Stock</label>
+    <input id="stock" type="number" step="1" formControlName="stock"
+      [class.invalid]="gameForm.controls.stock.invalid &&
+        (gameForm.controls.stock.touched || form.submitted)">
+    @if (gameForm.controls.stock.invalid &&
+         (gameForm.controls.stock.touched || form.submitted)) {
+      <small class="error">El stock debe ser un entero no negativo.</small>
+    }
+
+    <div class="buttons">
+      <button type="submit">
+        {{ editingId === null ? 'Guardar videojuego' : 'Actualizar videojuego' }}
+      </button>
+      <button type="button" class="secondary" (click)="limpiar(form)">Limpiar</button>
+    </div>
+  </form>
+
+  @if (message) {
+    <p role="status">{{ message }}</p>
+  }
+
+  <h2>Lista</h2>
+  @for (game of games; track game.id) {
+    <article>
+      <strong>{{ game.title }}</strong>
+      <span>{{ game.genre }} - {{ game.platform }}</span>
+      <span>{{ game.price }} € - Stock: {{ game.stock }}</span>
+      <button type="button" (click)="editar(game)">Editar</button>
+      <button type="button" class="danger" (click)="eliminar(game)">Eliminar</button>
+    </article>
+  }
+</main>

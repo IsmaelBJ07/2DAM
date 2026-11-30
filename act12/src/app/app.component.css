@@ -1,0 +1,17 @@
+.main-nav {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+}
+
+.main-nav a {
+  color: #245;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.main-nav a.active {
+  background: #1769aa;
+  color: white;
+}

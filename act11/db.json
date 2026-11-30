@@ -1,0 +1,12 @@
+{
+  "games": [
+    {
+      "id": 1,
+      "title": "Pixel Runner",
+      "genre": "Aventura",
+      "platform": "PC",
+      "price": 14.99,
+      "stock": 10
+    }
+  ]
+}

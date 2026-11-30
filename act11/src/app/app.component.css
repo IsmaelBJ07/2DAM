@@ -1,0 +1,63 @@
+.container {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 0 16px;
+  font-family: Arial, sans-serif;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #ccd5df;
+  border-radius: 8px;
+}
+
+input,
+select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+}
+
+input.invalid,
+select.invalid {
+  border: 2px solid #bf4040;
+}
+
+.error {
+  color: #a52e2e;
+  font-size: 0.9rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 5px;
+  padding: 8px 12px;
+  background: #1769aa;
+  color: white;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #6c757d;
+}
+
+button.danger {
+  background: #b52b2b;
+}
+
+article {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}

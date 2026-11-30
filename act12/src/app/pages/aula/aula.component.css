@@ -1,0 +1,12 @@
+a {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 6px 8px;
+  color: #245;
+  text-decoration: none;
+}
+
+a.active {
+  background: #dbeafe;
+  border-radius: 4px;
+}
