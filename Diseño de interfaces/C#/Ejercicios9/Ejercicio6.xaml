@@ -1,0 +1,15 @@
+<Window x:Class="Ejercicios9.Ejercicio6"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicio 6 - Icono" Height="250" Width="450"
+        Icon="Recursos/icono.ico"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="20">
+            <Hyperlink NavigateUri="https://www.example.com"
+                       RequestNavigate="Hiperenlace_RequestNavigate">
+                Abrir una página web
+            </Hyperlink>
+        </TextBlock>
+    </Grid>
+</Window>

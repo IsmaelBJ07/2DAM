@@ -1,0 +1,20 @@
+<Window x:Class="Ejercicios9.Ejercicio9"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicio 9 - Control Label" Height="250" Width="400"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Label HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Image Source="Recursos/icono.ico" Width="28" Height="28"
+                           Margin="0,0,8,0"/>
+                    <TextBlock Text="Información de contacto"
+                               VerticalAlignment="Center" FontSize="18"/>
+                </StackPanel>
+                <Button Content="Mostrar información" Click="Boton_Click"
+                        HorizontalAlignment="Left" Padding="10,5"/>
+            </StackPanel>
+        </Label>
+    </Grid>
+</Window>

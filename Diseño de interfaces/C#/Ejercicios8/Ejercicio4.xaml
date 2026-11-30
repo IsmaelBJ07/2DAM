@@ -1,0 +1,11 @@
+<Window x:Class="Ejercicios8.Ejercicio4"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicio 4 - Mensaje" Height="300" Width="400"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Button Content="Mostrar mensaje" Click="Boton_Click"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Padding="15,8"/>
+    </Grid>
+</Window>

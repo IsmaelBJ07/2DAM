@@ -1,0 +1,17 @@
+<Window x:Class="Ejercicios9.Ejercicio4"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicio 4 - Texto con colores" Height="250" Width="350"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <TextBlock Margin="10" FontSize="18" TextWrapping="Wrap">
+            <Run Text="Este texto aparece en rojo." Foreground="Red"/>
+            <LineBreak/>
+            <Run Text="Esta línea aparece en verde." Foreground="Green"/>
+            <LineBreak/>
+            <Run Text="Una palabra " Foreground="Red"/>
+            <Run Text="importante" Foreground="Blue" FontWeight="Bold"/>
+            <Run Text=" aparece en negrita." Foreground="Red"/>
+        </TextBlock>
+    </Grid>
+</Window>

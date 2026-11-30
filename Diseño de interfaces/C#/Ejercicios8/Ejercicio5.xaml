@@ -1,0 +1,13 @@
+<Window x:Class="Ejercicios8.Ejercicio5"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicio 5 - RoutedEvent" Height="400" Width="600"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button Content="Button.Click" Click="Click_Click" Padding="12,8"/>
+            <Button Content="MouseEnter" MouseEnter="MouseEnter_MouseEnter" Padding="12,8"/>
+            <Button Content="Botón derecho" MouseRightButtonDown="Boton_MouseRightButtonDown" Padding="12,8"/>
+        </WrapPanel>
+    </Grid>
+</Window>

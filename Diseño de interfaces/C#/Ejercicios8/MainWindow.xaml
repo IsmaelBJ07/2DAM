@@ -1,0 +1,17 @@
+<Window x:Class="Ejercicios8.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ejercicios 8 - WPF Básicos" Height="390" Width="360"
+        WindowStartupLocation="CenterScreen">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock Text="Ejercicios 8 - WPF Básicos" FontSize="20"
+                       FontWeight="Bold" Margin="0,0,0,12"/>
+            <Button Content="Ejercicio 1 - Texto centrado" Click="Ejercicio1_Click" Margin="0,3"/>
+            <Button Content="Ejercicio 2 - WrapPanel" Click="Ejercicio2_Click" Margin="0,3"/>
+            <Button Content="Ejercicio 3 - Grid 3 x 3" Click="Ejercicio3_Click" Margin="0,3"/>
+            <Button Content="Ejercicio 4 - Mensaje con botón" Click="Ejercicio4_Click" Margin="0,3"/>
+            <Button Content="Ejercicio 5 - RoutedEvent" Click="Ejercicio5_Click" Margin="0,3"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
